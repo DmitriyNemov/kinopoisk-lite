@@ -1,3 +1,8 @@
 <?php
-
-echo "<h1>Welcome to the Home Page!</h1>";
+/**
+ * @var \App\Kernel\View\View $view
+ */
+?>
+<?php $view->component('start');?>
+    <h1>Home Page</h1>
+<?php $view->component('end');?>

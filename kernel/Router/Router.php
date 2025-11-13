@@ -2,6 +2,11 @@
 
 namespace App\Kernel\Router;
 
+use App\Kernel\Controller\Conroller;
+use App\Kernel\Http\Redirect;
+use App\Kernel\Http\Request;
+use App\Kernel\View\View;
+
 class Router
 {
 
@@ -10,7 +15,11 @@ class Router
         'POST' => [],
     ];
 
-    public function __construct()
+    public function __construct(
+        private readonly View $view,
+        private readonly Request $request,
+        private readonly Redirect $redirect
+    )
     {
         $this->initRoutes();
     }
@@ -22,7 +31,11 @@ class Router
         }
         if(is_array($route->getAction())) {
             [$controller, $action]= $route->getAction();
+            /** @var Conroller $controller */
             $controller= new $controller();
+            call_user_func([$controller, 'setView'], $this->view);
+            call_user_func([$controller, 'setRequest'], $this->request);
+            call_user_func([$controller, 'setRedirect'], $this->redirect);
             call_user_func([$controller, $action]);
         }else{
             call_user_func($route->getAction());

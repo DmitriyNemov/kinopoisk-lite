@@ -2,10 +2,13 @@
 
 namespace App\Controllers;
 
-class HomeController
+use App\Kernel\Controller\Conroller;
+use App\Kernel\View\View;
+
+class HomeController extends Conroller
 {
     public function index():void
     {
-        include APP_PATH . "views/pages/home.php";
+        $this->view('home');
     }
 }

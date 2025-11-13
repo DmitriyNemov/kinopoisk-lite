@@ -11,4 +11,6 @@ return [
     Route::get('/test', function() {
         echo "Test route works!";
     }),
+    Route::get('/admin/movies/add', [MovieController::class, 'add']),
+    Route::post('/admin/movies/add', [MovieController::class, 'store']),
 ];
